@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Game</title>
+</head>
+<body>
+  <script>
+
+    let runs = 0
+    let cRuns = 0
+
+
+  const start = ()=>{
+
+   
+
+    const startGame = confirm("Shall we play Hand Cricket");
+    startGame ? rules() : alert("I Guss you changed Your mind")
+  }
+
+  // Rules
+
+  const rules = () => {
+    const rule = confirm("Description :  1.Enter Number only 1-6 | 2.'OUT' : player pick = computer pick ")
+    
+    rule ? oddOrEven() :  alert("I Guss you changed Your mind")
+  }
+
+  // Toss : ODD or EVEN
+
+  const oddOrEven =()=>{
+    const playerChoose = prompt("Enter odd or even").toLowerCase().trim()
+
+    if(playerChoose==="odd" || playerChoose==="even"){
+    letsStart(playerChoose)
+   }
+   
+   else if(playerChoose==""){
+    alert ("'Invalid Input❌'Please Enter the odd or even")
+    oddOrEven()
+   }
+   else{
+    alert("I Guss you changed Your mind")
+   }
+   
+  }
+
+  // Odd or Even select number
+  
+  const letsStart =(playerChoose)=>{
+    
+    const playerPick = Number( prompt("Enter a Number 1 to 6 for Toss"));
+    
+    if (playerPick >=1 && playerPick<=6) {
+      computerPick(playerPick,playerChoose)
+    } 
+
+    
+    else if(playerPick==""){
+       
+       letsStart()
+    }
+    else{
+       alert("'Invalid Input❌'Please Enter Number into 1 to 6")
+       letsStart()
+    }
+    
+
+  }
+
+ // select number computer pick
+
+  const computerPick = (playerPick,playerChoose) =>{
+
+   const randomNumber = Math.ceil(Math.random()*6)
+
+   const total = randomNumber
+
+  //  console.log(randomNumber)
+
+   
+
+   tossWinner(total,playerChoose,playerPick)
+
+  }
+
+  //toss winner
+
+  const tossWinner = (total,playerChoose,playerPick) =>{
+
+    const add = total+playerPick;
+
+
+    const result = add%2===0 ? "even" : "odd"
+
+    // console.log(result)
+
+    if(result===playerChoose){
+
+      alert(`Result : ${result} Congratulations you Won! the Toss!😍`)
+
+      playerOption()
+
+    }
+    
+    else if(result!==playerChoose){
+      alert (`Result : ${result.toUpperCase()} Computer Won! the Toss  👍`)
+      computerOption()
+    }
+    else{
+      letsStart(playerChoose)
+    }
+
+  }
+
+  // computer win : choose bat or bowl
+
+  const computerOption = () => {
+    const cChoose = Math.ceil(Math.random()*6)
+
+    console.log(cChoose)
+
+    if(cChoose>=1 && cChoose<=3){
+      alert("Computer Choose Bowling🏏")
+      batting()
+
+    }
+    else if(cChoose>3 && cChoose<=6){
+      alert("Computer Choose To Batting🏏")
+      computerBatting()
+      
+    }
+  }
+
+  // player win : choose bat or bowl
+
+    const playerOption = () =>{
+
+      const desicion = prompt("Enter Batting : bat or Bowling : bowl 🏏").toLowerCase().trim()
+
+      desicion === "bat" ? batting() 
+      : desicion === "bowl" ? bowling() 
+      : desicion ==="" ? playerOption()
+      : playerOption()
+    }
+
+    // player batting
+
+    const batting = () => {
+      const bat = Number(prompt(`"Player Batting🏏"Please Enter a Number 1 to 6 `))
+
+     console.log("Player bat :"+bat);
+     
+
+      bat >=1 && bat <=6 ? score(bat) 
+      : bat ==="" ? invalidNumber()
+      : batting()
+    }
+
+    // computer bowling
+
+    const score = (bat) => {
+
+      
+       const cBowl = Math.ceil(Math.random()*6)
+       console.log("Computer Bowl  : "+cBowl)
+
+       if(cBowl!==bat){
+
+        runs+=bat
+
+         batting()
+       }
+       else if(cBowl === bat){
+
+         alert("OUT!")
+         alert(`YOUR SCORE : ${runs}`)
+         alert ("Now Computer Batting🏏")
+         cBatting(runs)
+       }
+       else{
+           invalidNumber()
+       }
+
+    }
+
+    // invalid enter number batting bowling
+
+    const invalidNumber = ()=>{
+      alert("'Invalid Input❌'Please Enter a Number")
+      batting()
+    }
+
+    // computer batting
+
+    const cBatting = (runs) => {
+
+
+      const cBatt = Math.ceil(Math.random()*6)
+      console.log("computer batting : " +cBatt)
+
+      playerBowling(cBatt,runs)
+    }
+
+    //player bowling
+
+    const playerBowling = (cBatt,runs) => {
+
+      const pBowl = Number(prompt(`'Computer Batting 'Please Enter a Number 1 to 6 `))
+
+      console.log("pBowl :"+pBowl);
+      
+      if(cBatt !== pBowl){
+
+        cRuns+=cBatt
+        cBatting(runs)
+      }
+      else{
+        alert("OUT!")
+        alert(`Computer Score : ${cRuns}`);
+
+        if(cRuns>runs){
+          
+          alert("Computer Win ! You Well Played!👍")
+          reStart()
+        }
+        else if(cRuns<runs){
+          alert("CONGRATULATION! YOU WIN🎉")
+           reStart()
+        }
+        else{
+          alert("Match Tie!🤝")
+          reStart()
+        }
+      }
+
+    }
+
+    // player Choose Bowl
+
+    const bowling = () => {
+
+      const pBowl = Number(prompt(`'Computer Batting 'Please Enter a Number 1 to 6 `))
+
+      console.log("pBowl"+pBowl);
+      
+
+      if(pBowl>=1 && pBowl<=6){
+
+        computerBatting(pBowl)
+
+      }
+      else if(pBowl==""){
+        alert("'Invalid Input❌'Please Enter valid Number")
+        bowling()
+      }
+      else{
+        bowling()
+      }
+
+    }
+    const computerBatting = (pBowl) => {
+      const computerB = Math.ceil(Math.random()*6)
+
+      console.log("cbat"+computerB);
+      
+
+      if(pBowl!==computerB){
+        cRuns+=computerB
+        bowling()
+      }
+      else if(pBowl===computerB){
+        alert("OUT!")
+        alert(`Computer Score : ${cRuns}`);
+
+        batting1(cRuns)
+
+      }
+    }
+     // player batting
+
+    const batting1 = (cRuns) => {
+      const bat = Number(prompt(`"Player Batting"Please Enter a Number 1 to 6 `))
+      console.log("player bar:"+bat);
+      
+
+      bat >=1 && bat <=6 ? score1(bat,cRuns) 
+      : bat ==="" ? invalidNumber()
+      : batting1(cRuns)
+    }
+
+    // computer bowling
+
+    const score1 = (bat,cRuns) => {
+
+      
+       const cBowl = Math.ceil(Math.random()*6)
+       console.log("Computer Bowl  : "+cBowl)
+
+       if(cBowl!==bat){
+
+        runs+=bat
+
+         batting1(cRuns)
+       }
+       else if(cBowl === bat){
+
+         alert("OUT!")
+         alert(`YOUR SCORE : ${runs}`)
+        checkWinner(cRuns,runs)
+       }
+       else{
+           invalidNumber()
+       }
+
+    }
+
+    const checkWinner = (cRuns,runs) => {
+      if(cRuns>runs){
+          alert("Computer Win ! You Well Played!👍")
+          reStart()
+      }
+      else if(cRuns<runs){
+
+            alert("CONGRATULATION! YOU WIN🎉")
+           reStart()
+        }
+        else{
+          alert("Match Tie!🤝")
+          reStart()
+        }
+      }
+
+      
+      
+    
+
+
+    
+
+    const reStart = () => {
+      const restart = confirm("Do You Like Play Again!")
+      if(restart===true){
+
+         runs = 0
+         cRuns = 0
+
+        start()
+      }
+      else{
+        exit()
+      }
+    }
+
+    const exit = () => {
+
+      alert("Thank You! For Playing😍 ")
+    }
+
+   
+
+
+  start()
+  </script>
+</body>
+</html>
